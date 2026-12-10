@@ -117,6 +117,7 @@ WOW64_CONTEXT* GetWow64Context() {
 struct FrontendThreadData {
   bool InLockedRWXRead {};
   CHPE_V2_CPU_AREA_INFO CpuArea {};
+  EXCEPTION_RECORD TmpRecord {};
 
   FrontendThreadData(const TLS& TLS) {
     CpuArea.SuspendDoorbell = reinterpret_cast<ULONG*>(&TLS.ThreadState()->CurrentFrame->SuspendDoorbell);
@@ -1034,12 +1035,12 @@ void BTCpuNotifyReadFile(HANDLE Handle, void* Address, SIZE_T Size, BOOL After, 
   if (!After) {
     std::scoped_lock Lock(ThreadCreationMutex);
     std::scoped_lock CodeLock(CTX->GetCodeInvalidationMutex());
-    InvalidationTracker->BeginUntrackedWriteLocked(reinterpret_cast&lt;uint64_t&gt;(Address), static_cast&lt;uint64_t&gt;(Size));
+    InvalidationTracker->BeginUntrackedWriteLocked(reinterpret_cast<uint64_t>(Address), static_cast<uint64_t>(Size));
   } else if (Status == STATUS_SUCCESS) {
     Context::LockJITContext(Context::NeedStateSave::False);
     {
       std::scoped_lock Lock(ThreadCreationMutex);
-      InvalidationTracker->InvalidateAlignedInterval(reinterpret_cast&lt;uint64_t&gt;(Address), static_cast&lt;uint64_t&gt;(Size), false);
+      InvalidationTracker->InvalidateAlignedInterval(reinterpret_cast<uint64_t>(Address), static_cast<uint64_t>(Size), false);
     }
     Context::UnlockJITContext();
   }
