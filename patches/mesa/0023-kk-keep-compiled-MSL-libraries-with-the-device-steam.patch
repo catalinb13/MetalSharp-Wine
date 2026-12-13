@@ -1,7 +1,7 @@
 From f7d7994abb0dad824f3e2eea6151378ddf3fa3ae Mon Sep 17 00:00:00 2001
 From: Catalin <catalinb13@gmail.com>
 Date: Thu, 10 Dec 2026 14:25:23 +0200
-Subject: [PATCH 23/41] kk: keep compiled MSL libraries with the device
+Subject: [PATCH 23/75] kk: keep compiled MSL libraries with the device
  (steamac 0050)
 
 Hand-ported onto 3c253c7f: kk_shader.c via patch+fuzz; kk_device.c create-side adapted to November fail-label structure.

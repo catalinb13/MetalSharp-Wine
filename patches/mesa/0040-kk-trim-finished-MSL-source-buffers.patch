@@ -1,7 +1,7 @@
 From 48c9779d508d08dab3f84f4915f6ea946e678fb9 Mon Sep 17 00:00:00 2001
 From: thorinf <thorin.j.a.farnsworth@gmail.com>
 Date: Wed, 2 Dec 2026 00:14:21 +0000
-Subject: [PATCH 40/41] kk: trim finished MSL source buffers
+Subject: [PATCH 40/75] kk: trim finished MSL source buffers
 
 Keep geometric growth during text generation. At handoff, request the
 finished source length including the terminator so live shaders can

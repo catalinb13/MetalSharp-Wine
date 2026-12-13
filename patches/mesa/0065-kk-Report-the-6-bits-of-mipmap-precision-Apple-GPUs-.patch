@@ -1,0 +1,27 @@
+From 7f753524bd931a66c5eb763ea93c873060e3928d Mon Sep 17 00:00:00 2001
+From: Broyojo <dha@xoba.com>
+Date: Sat, 3 Oct 2026 11:10:05 -0400
+Subject: [PATCH 65/75] kk: Report the 6 bits of mipmap precision Apple GPUs
+ have
+
+Generated-by: LLM
+---
+ src/kosmickrisp/vulkan/kk_physical_device.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/kosmickrisp/vulkan/kk_physical_device.c b/src/kosmickrisp/vulkan/kk_physical_device.c
+index 9306555..37bcbf3 100644
+--- a/src/kosmickrisp/vulkan/kk_physical_device.c
++++ b/src/kosmickrisp/vulkan/kk_physical_device.c
+@@ -628,7 +628,7 @@ kk_get_device_properties(
+                                   pdev->info.max_workgroup_count[2]},
+       .subPixelPrecisionBits = 8,
+       .subTexelPrecisionBits = 8,
+-      .mipmapPrecisionBits = 8,
++      .mipmapPrecisionBits = 6,
+       .maxDrawIndexedIndexValue = UINT32_MAX,
+       .maxDrawIndirectCount = UINT16_MAX,
+       .maxSamplerLodBias = 15,
+-- 
+2.56.1
+

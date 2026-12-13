@@ -1,7 +1,7 @@
 From 2390c044ffb40bccfba9a30072be5f1d9e8455b0 Mon Sep 17 00:00:00 2001
 From: Willie Abrams <willie@pobox.com>
 Date: Thu, 1 Oct 2026 14:07:10 -0500
-Subject: [PATCH 13/41] kk: Implement vkCmdDrawIndirectByteCount2EXT
+Subject: [PATCH 13/75] kk: Implement vkCmdDrawIndirectByteCount2EXT
 
 Use a small kernel to turn the XFB byte counter into an indirect draw.
 Subtract counterOffset, clamp to zero and divide by vertexStride. The

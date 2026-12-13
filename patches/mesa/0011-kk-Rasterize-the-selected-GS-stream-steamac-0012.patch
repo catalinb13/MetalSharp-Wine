@@ -1,7 +1,7 @@
 From b6744e518677a97432ee61c29b3d6c6d755b3017 Mon Sep 17 00:00:00 2001
 From: Catalin <catalinb13@gmail.com>
 Date: Thu, 10 Dec 2026 13:53:46 +0200
-Subject: [PATCH 11/41] kk: Rasterize the selected GS stream (steamac 0012)
+Subject: [PATCH 11/75] kk: Rasterize the selected GS stream (steamac 0012)
 
 Hand-ported onto 3c253c7f: cmd_buffer.h/nir hunks applied clean; cmd_draw flush block adapted (kk_gs_info added in 0011 port matches steamac's helper signature).
 ---
