@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: catalinb13 <catalinb13@users.noreply.github.com>
+Date: Sun, 14 Dec 2026 00:45:00 +0000
+Subject: [PATCH] winemac.drv: Unhide the content view on display
+ reconfiguration.
+
+Display reconfiguration (exclusive mode switches) hides the content
+view (viewDidHide) and nothing unhides it on the legacy path,
+leaving a black window with audio running (Borderless current
+display mode from boot). updateGLContexts runs on every display-
+configuration change, after the hide; restore visibility there.
+---
+ dlls/winemac.drv/cocoa_window.m | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/dlls/winemac.drv/cocoa_window.m b/dlls/winemac.drv/cocoa_window.m
+index 36df257..a091f97 100644
+--- a/dlls/winemac.drv/cocoa_window.m
++++ b/dlls/winemac.drv/cocoa_window.m
+@@ -527,6 +527,12 @@ - (void) removeGLContext:(WineOpenGLContext*)context
+ 
+     - (void) updateGLContexts:(BOOL)reattach
+     {
++        // Display reconfiguration hides the content view (viewDidHide during
++        // exclusive-mode switches) and nothing unhides it on the legacy path,
++        // leaving a black window with audio running. Always restore visibility
++        // here: this runs on every display-configuration change, after the hide.
++        [self setHidden:NO];
++
+         for (WineOpenGLContext* context in glContexts)
+         {
+             context.needsUpdate = TRUE;
